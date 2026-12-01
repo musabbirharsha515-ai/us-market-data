@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.pyo
+*.json.tmp
+out/
+probe/
+*.xls
+*.xlsx
+*.numeric.csv
+*.bak
+*.zip
+.DS_Store
+# public/us_data.json 是唯一允许提交的产物，不要忽略它
+!public/us_data.json

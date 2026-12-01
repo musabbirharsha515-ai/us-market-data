@@ -1,0 +1,77 @@
+name: us-market-data-update
+
+# 独立公共数据仓库：仅生成「美股建仓观察」所需的公共历史数据。
+# 严禁在此仓库存放任何个人投资数据（持仓 / 资金 / 成交 / 网格 / sharecode / 备份）。
+on:
+  schedule:
+    # 工作日 UTC 06:17（覆盖美东前一交易日收盘后）；GitHub Actions 用 UTC
+    - cron: '17 6 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: us-data
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Show runtime
+        run: |
+          python -V
+          echo "runner=$RUNNER_OS  run_id=$GITHUB_RUN_ID  sha=$GITHUB_SHA"
+
+      # 生成器只用 Python 标准库 + 系统 curl，无第三方依赖，避免 PyPI 不可达导致失败。
+      - name: Fetch real data and build us_data.json
+        id: build
+        run: |
+          mkdir -p public
+          python us_build.py --out public/us_data.json
+
+      - name: Validate artifact (accuracy + privacy guard)
+        run: |
+          python scripts/validate_artifact.py public/us_data.json
+
+      - name: Privacy guard (no personal data in repository)
+        run: |
+          python scripts/privacy_guard.py .
+
+      # 构建或校验失败：恢复上一版产物，绝不发布 0 值 / 虚构值 / 半成品。
+      - name: Restore last valid artifact on failure
+        if: failure()
+        run: |
+          git checkout -- public/us_data.json || true
+          echo "Build/validation failed: previous published us_data.json restored, nothing deployed."
+
+      - name: Commit refreshed public data
+        if: success()
+        run: |
+          git config user.name  "us-data-bot"
+          git config user.email "us-data-bot@users.noreply.github.com"
+          if git diff --quiet -- public/us_data.json; then
+            echo "No data change (source asof unchanged)."
+          else
+            git add public/us_data.json
+            git commit -m "chore(data): refresh us_data.json $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+          fi
+
+      - uses: actions/configure-pages@v5
+        if: success()
+      - uses: actions/upload-pages-artifact@v3
+        if: success()
+        with:
+          path: public
+      - uses: actions/deploy-pages@v4
+        if: success()
