@@ -1,7 +1,7 @@
 {
  "schema": "wb_us_div_data",
  "ver": 1,
- "generated_at": "2026-12-04T15:54:57+08:00",
+ "generated_at": "2026-12-04T09:31:00+00:00",
  "note": "公共股息率数据；不含任何个人持仓/资金/分享码/成交/网格；不可用于恢复",
  "kept_sources": [],
  "policy": {

@@ -1,9 +1,11 @@
 {
  "schema": "wb_us_market_data",
  "ver": 2,
- "generated_at": "2026-12-04T15:54:34+08:00",
+ "generated_at": "2026-12-04T09:30:53+00:00",
  "note": "公共历史数据，后台自动生成；不含任何用户持仓/资金/分享码/成交/网格；不可用于恢复",
- "kept_sources": [],
+ "kept_sources": [
+  "shiller"
+ ],
  "policy": {
   "official_vs_daily": "官方月度 CAPE 与日度估算严格分开；首页=日度估算，详情=官方月度",
   "current_cape_basis": "cape.daily_estimate（自行计算，非参考图数值）",
@@ -19,11 +21,10 @@
   "shiller": {
    "url": "https://img1.wsimg.com/blobby/go/e5e77e0b-59d1-44d9-ab25-4763ac982e53/downloads/249997aa-1eef-4237-93ec-2d319f7881ab/ie_data.xls?ver=1794837439406",
    "link_source": "cached_fallback",
-   "bytes": 1666048,
    "asof": "2026-11",
    "asof_kind": "month",
    "rows": 1751,
-   "status": "ok",
+   "status": "kept_last_valid",
    "kind": "official_monthly_CAPE",
    "validation": {
     "ok": true,
@@ -45,10 +46,11 @@
      "price_valid": 408
     }
    },
-   "stale": false,
+   "stale": true,
    "age_days": 33,
    "asof_iso": "2026-11-01",
-   "max_age_days": 70
+   "max_age_days": 70,
+   "reason": "fetch failed, last valid data kept"
   },
   "treasury_nominal": {
    "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
@@ -92,13 +94,18 @@
    "age_days": 1,
    "asof_iso": "2026-12-03",
    "max_age_days": 10
+  },
+  "cape_crosscheck": {
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch17/fig17-3.csv",
+   "asof": "2026-10-01",
+   "asof_kind": "month",
+   "rows": 1750,
+   "status": "ok",
+   "kind": "仅交叉校验，不参与正式计算"
   }
  },
  "warnings": [
-  "shiller: 相邻月 CAPE 跳变>50% 共 1 处（历史真实剧变需人工留意）: [('1932-08', 0.513)]",
-  "shiller: earnings 列有 759 个月缺失（早期数据常见）",
-  "shiller: cpi 列有 761 个月缺失（早期数据常见）",
-  "CAPE 交叉校验源不可用（不影响主源）: fetch failed: curl: (56) CONNECT tunnel failed, response 502\r\n"
+  "shiller 源失败（沿用上一版官方月度，标 stale）: fetch failed: curl: (3) URL rejected: No host part in the URL\n"
  ],
  "cape": {
   "official_month": "2026-11",
@@ -3150,13 +3157,13 @@
  },
  "freshness": {
   "rule": "每个源独立记录 asof / asof_kind / stale / age_days；stale=true 的源在页面标「上次有效」，不标「最新」；单源失败沿用上一版真实日期",
-  "generated_at": "2026-12-04T15:54:34+08:00",
+  "generated_at": "2026-12-04T09:30:53+00:00",
   "sources": {
    "shiller": {
     "asof": "2026-11",
     "asof_kind": "month",
-    "status": "ok",
-    "stale": false,
+    "status": "kept_last_valid",
+    "stale": true,
     "age_days": 33
    },
    "treasury_nominal": {
@@ -3179,6 +3186,13 @@
     "status": "ok",
     "stale": false,
     "age_days": 1
+   },
+   "cape_crosscheck": {
+    "asof": "2026-10-01",
+    "asof_kind": "month",
+    "status": "ok",
+    "stale": null,
+    "age_days": null
    }
   }
  }
