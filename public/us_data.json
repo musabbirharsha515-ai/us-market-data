@@ -1,7 +1,7 @@
 {
  "schema": "wb_us_market_data",
  "ver": 2,
- "generated_at": "2026-12-04T09:30:53+00:00",
+ "generated_at": "2026-12-04T10:04:47+00:00",
  "note": "公共历史数据，后台自动生成；不含任何用户持仓/资金/分享码/成交/网格；不可用于恢复",
  "kept_sources": [
   "shiller"
@@ -3157,7 +3157,7 @@
  },
  "freshness": {
   "rule": "每个源独立记录 asof / asof_kind / stale / age_days；stale=true 的源在页面标「上次有效」，不标「最新」；单源失败沿用上一版真实日期",
-  "generated_at": "2026-12-04T09:30:53+00:00",
+  "generated_at": "2026-12-04T10:04:47+00:00",
   "sources": {
    "shiller": {
     "asof": "2026-11",
