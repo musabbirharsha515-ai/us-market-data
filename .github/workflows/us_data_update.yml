@@ -1,10 +1,13 @@
 name: us-market-data-update
 
-# 独立公共数据仓库：仅生成「美股建仓观察」所需的公共历史数据。
+# 独立公共数据仓库：仅生成「美股建仓观察」所需的公共历史数据（us_data.json + us_div.json）。
 # 严禁在此仓库存放任何个人投资数据（持仓 / 资金 / 成交 / 网格 / sharecode / 备份）。
 on:
+  # 首次 push / 改动生成器时自动跑一次，便于验证链路
+  push:
+    branches: [main]
   schedule:
-    # 工作日 UTC 06:17（覆盖美东前一交易日收盘后）；GitHub Actions 用 UTC
+    # 工作日 UTC 06:17（＝北京时间 14:17，覆盖美东前一交易日收盘后）；GitHub Actions 用 UTC
     - cron: '17 6 * * 1-5'
   workflow_dispatch:
 
@@ -33,37 +36,48 @@ jobs:
           echo "runner=$RUNNER_OS  run_id=$GITHUB_RUN_ID  sha=$GITHUB_SHA"
 
       # 生成器只用 Python 标准库 + 系统 curl，无第三方依赖，避免 PyPI 不可达导致失败。
-      - name: Fetch real data and build us_data.json
-        id: build
+      # 各数据源独立更新：单一来源失败时沿用上一版该源数据并标 stale，不阻止其他源。
+      - name: Build us_data.json (CAPE / rates / price)
         run: |
           mkdir -p public
           python us_build.py --out public/us_data.json
 
-      - name: Validate artifact (accuracy + privacy guard)
+      - name: Build us_div.json (dividend history / append / revised / rates)
+        run: |
+          python us_div_build.py --out public/us_div.json --builtin div_builtin.json
+
+      - name: Validate us_data.json (accuracy + privacy guard)
         run: |
           python scripts/validate_artifact.py public/us_data.json
+
+      - name: Validate us_div.json (fields + dates + values)
+        run: |
+          python scripts/validate_div.py public/us_div.json
 
       - name: Privacy guard (no personal data in repository)
         run: |
           python scripts/privacy_guard.py .
 
       # 构建或校验失败：恢复上一版产物，绝不发布 0 值 / 虚构值 / 半成品。
+      # GitHub 默认会向仓库所有者邮箱发送 workflow 失败通知。
       - name: Restore last valid artifact on failure
         if: failure()
         run: |
-          git checkout -- public/us_data.json || true
-          echo "Build/validation failed: previous published us_data.json restored, nothing deployed."
+          git checkout -- public/ || true
+          echo "Build/validation failed: previous published JSONs restored, nothing deployed."
+          echo "恢复方法：到 Actions 页查看本次失败步骤的日志（数据源接口 / 校验断言）。"
+          echo "数据源临时故障通常在下一个工作日 14:17（北京时间）自动恢复，无需人工干预。"
 
       - name: Commit refreshed public data
         if: success()
         run: |
           git config user.name  "us-data-bot"
           git config user.email "us-data-bot@users.noreply.github.com"
-          if git diff --quiet -- public/us_data.json; then
+          if git diff --quiet -- public/us_data.json public/us_div.json; then
             echo "No data change (source asof unchanged)."
           else
-            git add public/us_data.json
-            git commit -m "chore(data): refresh us_data.json $(date -u +%Y-%m-%dT%H:%MZ)"
+            git add public/us_data.json public/us_div.json
+            git commit -m "chore(data): refresh us_data.json + us_div.json $(date -u +%Y-%m-%dT%H:%MZ)"
             git push
           fi
 

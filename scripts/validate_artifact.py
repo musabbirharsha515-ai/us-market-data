@@ -32,15 +32,43 @@ def main(path):
     ck('official_vs_daily_separated', c.get('official_month') and abs(official - daily) > 0.01,
        'official=%s(%s) daily=%s' % (official, c.get('official_month'), daily))
 
-    # 用户重点 1：超额席勒收益率必须用自算日度估算 CAPE，结果应约 -0.158 而非 -0.145
+    # 用户重点 1：超额席勒收益率必须用自算日度估算 CAPE。
+    # 动态校验（2026-12-04 修订）：只验「公式一致性 + 数值有效性 + 合理区间 + 日期有效性」，
+    # 不再断言固定快照值（旧 -0.158 断言会把利率/价格正常变动后的新数据误判为失败）。
     sey = r.get('shiller_earnings_yield')
     ck('shiller_ey_from_daily', abs(sey - round(100 / daily, 4)) < 1e-6, '%s vs %s' % (sey, round(100 / daily, 4)))
     excess = r.get('excess_shiller_yield_pp')
     ck('excess_from_daily_minus_real', abs(excess - round(100 / daily - r.get('y10_real'), 4)) < 1e-6,
        '%s vs %s' % (excess, round(100 / daily - r.get('y10_real'), 4)))
-    ck('excess_near_minus_0_158', -0.165 < excess < -0.150, excess)
+    ck('excess_plausible_range', -20 < excess < 20, excess)
     ck('excess_not_from_reference_37_95', abs(excess - (100 / 37.95 - r.get('y10_real'))) > 0.005,
        'reference-derived would be %.4f' % (100 / 37.95 - r.get('y10_real')))
+
+    # 日期有效性：关键 asof 必须可解析、不早于 2020、不晚于明天；日度估算价格日期与 price.asof 一致
+    import datetime as _dt
+    def _pd(s):
+        for f in ('%m/%d/%Y', '%Y-%m-%d'):
+            try: return _dt.datetime.strptime(str(s), f).date()
+            except (ValueError, TypeError): pass
+        return None
+    _tomorrow = _dt.date.today() + _dt.timedelta(days=1)
+    for label, v in (('nominal_date', r.get('nominal_date')), ('real_date', r.get('real_date')),
+                     ('price_asof', d.get('price', {}).get('asof')),
+                     ('daily_price_asof', c.get('daily_estimate_price_asof'))):
+        pd_ = _pd(v)
+        ck('asof_parsable_' + label, pd_ is not None and pd_ >= _dt.date(2020, 1, 1), v)
+        if pd_:
+            ck('asof_not_future_' + label, pd_ <= _tomorrow, v)
+    pd_om = _pd(str(c.get('official_month')) + '-01')
+    ck('asof_parsable_official_month', pd_om is not None and pd_om >= _dt.date(2020, 1, 1), c.get('official_month'))
+    if pd_om:
+        ck('asof_not_future_official_month', pd_om <= _tomorrow, c.get('official_month'))
+    ck('daily_price_asof_matches_price', c.get('daily_estimate_price_asof') == d.get('price', {}).get('asof'),
+       '%s vs %s' % (c.get('daily_estimate_price_asof'), d.get('price', {}).get('asof')))
+    kept = d.get('kept_sources') or []
+    for k in kept:
+        ck('kept_source_marked_' + k, d.get('sources', {}).get(k, {}).get('status') == 'kept_last_valid'
+           and d.get('sources', {}).get(k, {}).get('stale') is True, k)
 
     # 用户重点 2：分位 / σ / 回归压力统一口径
     cape_series = [v for _, v in d.get('series', {}).get('cape_monthly_1990', [])]
@@ -76,12 +104,14 @@ def main(path):
     ck('xls_summary_rows', val.get('summary', {}).get('rows', 0) > 1000, val.get('summary', {}).get('rows'))
     ck('xls_no_gaps', val.get('summary', {}).get('gaps') == 0, val.get('summary', {}).get('gaps'))
 
-    # 用户重点 5：各源分别记录有效日期，旧数据不标最新
+    # 用户重点 5：各源分别记录有效日期，旧数据不标最新（单源失败沿用允许 kept_last_valid）
     for key, src in d.get('sources', {}).items():
-        ck('src_status_' + key, src.get('status') == 'ok')
+        ck('src_status_' + key, src.get('status') in ('ok', 'kept_last_valid'), src.get('status'))
         ck('src_asof_' + key, bool(src.get('asof')) and bool(src.get('asof_kind')), src.get('asof'))
         if key != 'cape_crosscheck':
             ck('src_stale_flag_' + key, isinstance(src.get('stale'), bool), src.get('stale'))
+            if src.get('status') == 'kept_last_valid':
+                ck('src_kept_must_stale_' + key, src.get('stale') is True, src.get('stale'))
     ck('freshness_rule', bool(d.get('freshness', {}).get('rule')))
     ck('rates_basis_documented', '100 / cape.daily_estimate' in r.get('basis', {}).get('shiller_earnings_yield', ''))
     ck('rates_asof_split', len(r.get('asof', {})) >= 4)

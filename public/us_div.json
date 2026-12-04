@@ -1,0 +1,107 @@
+{
+ "schema": "wb_us_div_data",
+ "ver": 1,
+ "generated_at": "2026-12-04T15:54:57+08:00",
+ "note": "公共股息率数据；不含任何个人持仓/资金/分享码/成交/网格；不可用于恢复",
+ "kept_sources": [],
+ "policy": {
+  "dividend_annualized": "Dividend 已是年化分红点数，不得再乘 12",
+  "missing_months": "分红缺失月份直接排除；当前估算向前寻找最新有效分红；不补零、不伪造",
+  "price_basis": "历史股息率用月度 SP500；当前估算用最新标普500收盘价；低点参考为月度价格口径",
+  "percentile_method": "严格小于当前估算股息率的有效记录占比",
+  "revision": "append=内置基准末月后新增月份；revised=内置基准内被修订月份；前端合并后生效",
+  "no_personal_data": true,
+  "not_for_budget": "股息率不参与建仓金额计算；不新增压力测试 / 收益回测"
+ },
+ "source": {
+  "name": "DataHub / Robert Shiller",
+  "url": "https://datahub.io/core/s-and-p-500/_r/-/data/data.csv",
+  "backup_url": "https://raw.githubusercontent.com/datasets/s-and-p-500/main/data/data.csv",
+  "price": "复用现有腾讯 qt.gtimg.cn/q=usINX 行情接口",
+  "rates_source": "U.S. Department of the Treasury · Daily Treasury Par Yield Curve",
+  "rates_note": "实际利率为 Par Real Yield Curve 10 YR，非 FRED DFII10；名义为 10 Yr / 30 Yr",
+  "history_source": "datahub"
+ },
+ "dates": {
+  "history_start": "1871-01",
+  "csv_last": "2026-11",
+  "dividend_last": "2026-09",
+  "earnings_last": "2026-09",
+  "cape_last": "2026-11",
+  "price_last": "2026-11"
+ },
+ "latest_dividend": 81.9895,
+ "latest_dividend_month": "2026-09",
+ "latest_dividend_sp500": 7669.414285714285,
+ "effective_count": 1869,
+ "excluded": [
+  "2026-10",
+  "2026-11"
+ ],
+ "append": [],
+ "revised": [],
+ "low_refs": [
+  {
+   "month": "2002-10",
+   "event": "互联网泡沫破裂",
+   "div_yield": 1.8593,
+   "dividend": 15.89,
+   "sp500": 854.63
+  },
+  {
+   "month": "2009-03",
+   "event": "全球金融危机",
+   "div_yield": 3.6004,
+   "dividend": 27.26,
+   "sp500": 757.13
+  },
+  {
+   "month": "2020-03",
+   "event": "疫情冲击",
+   "div_yield": 2.2463,
+   "dividend": 59.58060358638012,
+   "sp500": 2652.3936
+  },
+  {
+   "month": "2022-10",
+   "event": "加息周期",
+   "div_yield": 1.7673,
+   "dividend": 65.85220356233806,
+   "sp500": 3726.051
+  }
+ ],
+ "rates": {
+  "y10": 5.08,
+  "y30": 5.42,
+  "y10_real": 2.95,
+  "nominal_date": "12/03/2026",
+  "real_date": "12/03/2026",
+  "nominal_asof_kind": "day",
+  "real_asof_kind": "day"
+ },
+ "freshness": {
+  "rule": "每个源独立记录 asof；失败保留上次有效值与真实日期并标 stale，绝不写当前时间",
+  "sources": {
+   "dividend": {
+    "asof": "2026-09",
+    "asof_kind": "month",
+    "stale": false
+   },
+   "shiller_csv": {
+    "asof": "2026-11",
+    "asof_kind": "month",
+    "stale": false
+   },
+   "treasury_nominal": {
+    "asof": "12/03/2026",
+    "asof_kind": "day",
+    "stale": false
+   },
+   "treasury_real": {
+    "asof": "12/03/2026",
+    "asof_kind": "day",
+    "stale": false
+   }
+  }
+ }
+}

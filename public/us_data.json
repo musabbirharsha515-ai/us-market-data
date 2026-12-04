@@ -1,8 +1,9 @@
 {
  "schema": "wb_us_market_data",
  "ver": 2,
- "generated_at": "2026-12-01T19:45:09+08:00",
+ "generated_at": "2026-12-04T15:54:34+08:00",
  "note": "公共历史数据，后台自动生成；不含任何用户持仓/资金/分享码/成交/网格；不可用于恢复",
+ "kept_sources": [],
  "policy": {
   "official_vs_daily": "官方月度 CAPE 与日度估算严格分开；首页=日度估算，详情=官方月度",
   "current_cape_basis": "cape.daily_estimate（自行计算，非参考图数值）",
@@ -11,6 +12,7 @@
   "percentile_method": "严格小于当前值的样本占比",
   "reference_images": "参考图数值仅用于首次交叉验证；未写入本文件，不参与任何正式运行计算",
   "budget_coefficients": "建仓预算系数为可调整候选策略，非经确认的正式投资规则",
+  "per_source_independent": "各数据源独立更新；单源失败沿用上一版该源数据并标 stale，不阻止其他源更新",
   "no_personal_data": true
  },
  "sources": {
@@ -44,15 +46,15 @@
     }
    },
    "stale": false,
-   "age_days": 30,
+   "age_days": 33,
    "asof_iso": "2026-11-01",
    "max_age_days": 70
   },
   "treasury_nominal": {
    "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
-   "asof": "11/30/2026",
+   "asof": "12/03/2026",
    "asof_kind": "day",
-   "rows": 228,
+   "rows": 231,
    "status": "ok",
    "columns": [
     "10 Yr",
@@ -60,14 +62,14 @@
    ],
    "stale": false,
    "age_days": 1,
-   "asof_iso": "2026-11-30",
+   "asof_iso": "2026-12-03",
    "max_age_days": 10
   },
   "treasury_real": {
    "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_real_yield_curve&field_tdr_date_value=2026&page&_format=csv",
-   "asof": "11/30/2026",
+   "asof": "12/03/2026",
    "asof_kind": "day",
-   "rows": 228,
+   "rows": 231,
    "status": "ok",
    "columns": [
     "10 YR"
@@ -75,20 +77,20 @@
    "note": "Par Real Yield Curve，非 FRED DFII10",
    "stale": false,
    "age_days": 1,
-   "asof_iso": "2026-11-30",
+   "asof_iso": "2026-12-03",
    "max_age_days": 10
   },
   "spx_daily": {
    "url": "https://stock.finance.sina.com.cn/usstock/api/jsonp_v2.php/var%20_INX=/US_MinKService.getDailyK?symbol=.INX&___qn=3",
-   "asof": "2026-11-30",
+   "asof": "2026-12-03",
    "asof_kind": "day",
-   "rows": 5767,
+   "rows": 5770,
    "status": "ok",
    "first": "2004-01-02",
    "kind": "JSONP（无 CORS 头，后台抓取后静态分发）",
    "stale": false,
    "age_days": 1,
-   "asof_iso": "2026-11-30",
+   "asof_iso": "2026-12-03",
    "max_age_days": 10
   }
  },
@@ -96,20 +98,20 @@
   "shiller: 相邻月 CAPE 跳变>50% 共 1 处（历史真实剧变需人工留意）: [('1932-08', 0.513)]",
   "shiller: earnings 列有 759 个月缺失（早期数据常见）",
   "shiller: cpi 列有 761 个月缺失（早期数据常见）",
-  "CAPE 交叉校验源不可用（不影响主源）: fetch failed: curl: (35) schannel: failed to receive handshake, SSL/TLS connecti"
+  "CAPE 交叉校验源不可用（不影响主源）: fetch failed: curl: (56) CONNECT tunnel failed, response 502\r\n"
  ],
  "cape": {
   "official_month": "2026-11",
   "official_value": 39.3745,
   "official_asof_kind": "month",
-  "daily_estimate": 38.1342,
-  "daily_estimate_price_asof": "2026-11-30",
+  "daily_estimate": 38.4522,
+  "daily_estimate_price_asof": "2026-12-03",
   "daily_estimate_basis": "2026-10",
   "implied_10y_real_earnings": 192.602,
   "daily_estimate_note": "日度估算＝最新真实收盘 ÷ 官方月均价格/CAPE 反推的 10 年平均实际盈利；不得冒充官方月度值",
-  "current": 38.1342,
+  "current": 38.4522,
   "current_is": "daily_estimate",
-  "cape_drawdown_from_2026_08_pct": -7.1869
+  "cape_drawdown_from_2026_08_pct": -6.413
  },
  "stats": {
   "1990年以来": {
@@ -125,7 +127,7 @@
    "p90": 37.5911,
    "min": 13.3237,
    "max": 44.1979,
-   "pct_current": 90.745,
+   "pct_current": 91.422,
    "pct_official": 93.228
   },
   "近10年": {
@@ -206,8 +208,8 @@
   "mean1990": 27.373,
   "std": 6.867,
   "std_method": "sample(n-1)",
-  "pos_current": 1.5671,
-  "regression_pressure_current": -0.282193,
+  "pos_current": 1.6134,
+  "regression_pressure_current": -0.288129,
   "pos_official": 1.7477,
   "regression_pressure_official": -0.304804,
   "note": "pos/regression 均以日度估算为当前值；official 两值仅作口径对照，不用于首页"
@@ -221,18 +223,18 @@
   "method": "1990-01 起线性插值分位；各期盈利基础动态"
  },
  "rates": {
-  "nominal_date": "11/30/2026",
-  "y10": 4.93,
-  "y30": 5.31,
-  "real_date": "11/30/2026",
-  "y10_real": 2.78,
+  "nominal_date": "12/03/2026",
+  "y10": 5.08,
+  "y30": 5.42,
+  "real_date": "12/03/2026",
+  "y10_real": 2.95,
   "nominal_asof_kind": "day",
   "real_asof_kind": "day",
-  "shiller_earnings_yield": 2.6223,
-  "pe10_bond": 20.284,
-  "pe30_bond": 18.8324,
-  "term_spread_bp": 38.0,
-  "excess_shiller_yield_pp": -0.1577,
+  "shiller_earnings_yield": 2.6006,
+  "pe10_bond": 19.685,
+  "pe30_bond": 18.4502,
+  "term_spread_bp": 34.0,
+  "excess_shiller_yield_pp": -0.3494,
   "basis": {
    "shiller_earnings_yield": "100 / cape.daily_estimate",
    "excess_shiller_yield_pp": "100 / cape.daily_estimate − treasury_real.y10_real",
@@ -241,25 +243,25 @@
    "term_spread_bp": "(y30 − y10) × 100"
   },
   "asof": {
-   "shiller_earnings_yield": "2026-11-30",
-   "excess_shiller_yield_pp": "11/30/2026",
-   "pe10_bond": "11/30/2026",
-   "pe30_bond": "11/30/2026",
-   "term_spread_bp": "11/30/2026"
+   "shiller_earnings_yield": "2026-12-03",
+   "excess_shiller_yield_pp": "12/03/2026",
+   "pe10_bond": "12/03/2026",
+   "pe30_bond": "12/03/2026",
+   "term_spread_bp": "12/03/2026"
   },
   "note": "实际利率为财政部 Par Real Yield Curve 10 YR，非 FRED DFII10；不得用名义利率替代"
  },
  "price": {
-  "asof": "2026-11-30",
-  "last_close": 7344.73,
-  "rows": 5767,
+  "asof": "2026-12-03",
+  "last_close": 7405.98,
+  "rows": 5770,
   "coverage_from": "2004-01-02",
   "high_2004plus": 7844.52,
   "high_2004plus_date": "2026-10-06",
-  "drawdown_from_high_pct": -6.371,
+  "drawdown_from_high_pct": -5.59,
   "low_1y": 6316.91,
   "low_1y_date": "2026-03-30",
-  "rebound_from_low_pct": 16.271,
+  "rebound_from_low_pct": 17.241,
   "note": "日线仅 2004-01-02 起；价格回撤与估值回撤不同口径，不可混用"
  },
  "series": {
@@ -3137,36 +3139,44 @@
    [
     "2026-11",
     7344.73
+   ],
+   [
+    "2026-12",
+    7405.98
    ]
   ],
   "cape_note": "1990-01 起官方月度 CAPE 真实序列",
   "price_note": "新浪日线按月取最后一根收盘"
  },
  "freshness": {
-  "rule": "每个源独立记录 asof / asof_kind / stale / age_days；stale=true 的源在页面标「上次有效」，不标「最新」",
-  "generated_at": "2026-12-01T19:45:09+08:00",
+  "rule": "每个源独立记录 asof / asof_kind / stale / age_days；stale=true 的源在页面标「上次有效」，不标「最新」；单源失败沿用上一版真实日期",
+  "generated_at": "2026-12-04T15:54:34+08:00",
   "sources": {
    "shiller": {
     "asof": "2026-11",
     "asof_kind": "month",
+    "status": "ok",
     "stale": false,
-    "age_days": 30
+    "age_days": 33
    },
    "treasury_nominal": {
-    "asof": "11/30/2026",
+    "asof": "12/03/2026",
     "asof_kind": "day",
+    "status": "ok",
     "stale": false,
     "age_days": 1
    },
    "treasury_real": {
-    "asof": "11/30/2026",
+    "asof": "12/03/2026",
     "asof_kind": "day",
+    "status": "ok",
     "stale": false,
     "age_days": 1
    },
    "spx_daily": {
-    "asof": "2026-11-30",
+    "asof": "2026-12-03",
     "asof_kind": "day",
+    "status": "ok",
     "stale": false,
     "age_days": 1
    }
