@@ -1,7 +1,7 @@
 {
  "schema": "wb_us_div_data",
  "ver": 1,
- "generated_at": "2026-12-04T10:04:50+00:00",
+ "generated_at": "2026-12-08T07:36:09+00:00",
  "note": "公共股息率数据；不含任何个人持仓/资金/分享码/成交/网格；不可用于恢复",
  "kept_sources": [],
  "policy": {
@@ -24,11 +24,11 @@
  },
  "dates": {
   "history_start": "1871-01",
-  "csv_last": "2026-11",
+  "csv_last": "2026-12",
   "dividend_last": "2026-09",
   "earnings_last": "2026-09",
-  "cape_last": "2026-11",
-  "price_last": "2026-11"
+  "cape_last": "2026-12",
+  "price_last": "2026-12"
  },
  "latest_dividend": 81.9895,
  "latest_dividend_month": "2026-09",
@@ -36,7 +36,8 @@
  "effective_count": 1869,
  "excluded": [
   "2026-10",
-  "2026-11"
+  "2026-11",
+  "2026-12"
  ],
  "append": [],
  "revised": [],
@@ -71,11 +72,11 @@
   }
  ],
  "rates": {
-  "y10": 5.08,
-  "y30": 5.42,
-  "y10_real": 2.95,
-  "nominal_date": "12/03/2026",
-  "real_date": "12/03/2026",
+  "y10": 5.01,
+  "y30": 5.37,
+  "y10_real": 2.89,
+  "nominal_date": "12/07/2026",
+  "real_date": "12/07/2026",
   "nominal_asof_kind": "day",
   "real_asof_kind": "day"
  },
@@ -88,17 +89,17 @@
     "stale": false
    },
    "shiller_csv": {
-    "asof": "2026-11",
+    "asof": "2026-12",
     "asof_kind": "month",
     "stale": false
    },
    "treasury_nominal": {
-    "asof": "12/03/2026",
+    "asof": "12/07/2026",
     "asof_kind": "day",
     "stale": false
    },
    "treasury_real": {
-    "asof": "12/03/2026",
+    "asof": "12/07/2026",
     "asof_kind": "day",
     "stale": false
    }
