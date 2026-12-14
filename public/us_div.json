@@ -1,7 +1,7 @@
 {
  "schema": "wb_us_div_data",
  "ver": 1,
- "generated_at": "2026-12-11T08:05:07+00:00",
+ "generated_at": "2026-12-14T08:40:23+00:00",
  "note": "公共股息率数据；不含任何个人持仓/资金/分享码/成交/网格；不可用于恢复",
  "kept_sources": [],
  "policy": {
@@ -72,11 +72,11 @@
   }
  ],
  "rates": {
-  "y10": 4.93,
-  "y30": 5.3,
-  "y10_real": 2.8,
-  "nominal_date": "12/10/2026",
-  "real_date": "12/10/2026",
+  "y10": 4.88,
+  "y30": 5.26,
+  "y10_real": 2.79,
+  "nominal_date": "12/11/2026",
+  "real_date": "12/11/2026",
   "nominal_asof_kind": "day",
   "real_asof_kind": "day"
  },
@@ -94,12 +94,12 @@
     "stale": false
    },
    "treasury_nominal": {
-    "asof": "12/10/2026",
+    "asof": "12/11/2026",
     "asof_kind": "day",
     "stale": false
    },
    "treasury_real": {
-    "asof": "12/10/2026",
+    "asof": "12/11/2026",
     "asof_kind": "day",
     "stale": false
    }
