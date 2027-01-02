@@ -12,6 +12,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: write
   pages: write
   id-token: write
@@ -100,5 +101,22 @@ jobs:
         if: success()
         with:
           path: public
+      # Uploaded artifacts can take a few seconds to appear in the Actions API.
+      # deploy-pages fails immediately when the index has not caught up.
+      - name: Wait for Pages artifact metadata
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 8); do
+            count=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" --jq '[.artifacts[] | select(.name=="github-pages" and .expired==false)] | length') || count=0
+            if [ "$count" -gt 0 ]; then
+              echo "Pages artifact indexed."
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "Pages artifact metadata unavailable after 40 seconds; preserve prior deployment." >&2
+          exit 1
       - uses: actions/deploy-pages@v4
         if: success()
